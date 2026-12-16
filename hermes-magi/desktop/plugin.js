@@ -31,6 +31,51 @@ import { PALETTE_AREA, THEMES_AREA } from '@hermes/plugin-sdk'
 const PLUGIN = { id: 'magi-hud', name: 'MAGI Tactical HUD' }
 const NAME = 'magi-hud'
 
+/* ── Localization ────────────────────────────────────────────────────────────
+ * The plugin ships its own en/zh bundles and resolves them against the app's
+ * active locale through ctx.i18n — no core edits, no manual language switch.
+ * Canonical designations (MAGI, NELCHIOR-1, /skin magi-hud) stay verbatim.
+ */
+
+const LOCALES = {
+  en: {
+    themeName: 'MAGI Tactical HUD',
+    themeDescription:
+      'Obsidian NERV Command and MAGI Lab Blueprint surfaces with an animated hexagonal sync grid, MAGI triad rings, live typing SYNC RATIO waveform console, and AT-Field shockwaves.',
+    paletteAnimation: 'MAGI HUD: Toggle animation',
+    paletteHud: 'MAGI HUD: Toggle Tactical HUD',
+    paletteAtField: 'MAGI HUD: Trigger AT-Field',
+    paletteAlert: 'MAGI HUD: Emergency Red Alert',
+    stateOn: 'On',
+    stateOff: 'Off',
+    bannerAtField: 'AT-FIELD DEPLOYED',
+    bannerCalibrated: 'SYNC CALIBRATED',
+    bannerAlert: 'EMERGENCY // RED ALERT',
+    alertHeader: '▲ EMERGENCY // PATTERN BLUE // RED ALERT ▲',
+    switchCal: 'CAL',
+    switchAlt: 'ALT',
+    syncRatio: sync => `SYNC RATIO ${sync.toFixed(1)}%`
+  },
+  zh: {
+    themeName: 'MAGI 战术 HUD',
+    themeDescription:
+      '黑曜 NERV 指挥模式与 MAGI 实验室蓝图模式：动态六边形同步网格、MAGI 三贤拓扑环、实时打字同步率波形控制台与 AT 力场冲击波。',
+    paletteAnimation: 'MAGI HUD：切换动画',
+    paletteHud: 'MAGI HUD：切换战术 HUD',
+    paletteAtField: 'MAGI HUD：触发 AT 力场',
+    paletteAlert: 'MAGI HUD：紧急红色警报',
+    stateOn: '开',
+    stateOff: '关',
+    bannerAtField: 'AT 力场已展开',
+    bannerCalibrated: '同步率已校准',
+    bannerAlert: '紧急状态 // 红色警报',
+    alertHeader: '▲ 紧急状态 // 蓝色模式 // 红色警报 ▲',
+    switchCal: '校准',
+    switchAlt: '警报',
+    syncRatio: sync => `同步率 ${sync.toFixed(1)}%`
+  }
+}
+
 // Matches the base theme or any accent retint (`magi-hud-accent-<hex>`).
 const T = `:root:is([data-hermes-theme="${NAME}"], [data-hermes-theme^="${NAME}-accent-"])`
 const isMagiHud = name => name === NAME || name.startsWith(`${NAME}-accent-`)
@@ -207,7 +252,7 @@ function traceChamferRect(ctx, x, y, w, h, cut = 5) {
 
 /* ── Main Dual-Canvas Stage ──────────────────────────────────────────────── */
 
-function createStage(initialState) {
+function createStage(initialState, t) {
   const root = document.documentElement
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
@@ -238,6 +283,7 @@ function createStage(initialState) {
       setHud() {},
       triggerAtField() {},
       triggerRedAlert() {},
+      repaint() {},
       destroy() {}
     }
   }
@@ -408,7 +454,7 @@ function createStage(initialState) {
     bracketFlash = 1
     typingEnergy = Math.min(1, typingEnergy + 0.35)
     targetSync = Math.min(MAGI.maxSync, Math.max(targetSync, 78.4))
-    showBanner('AT-FIELD DEPLOYED', 1.35)
+    showBanner(t('bannerAtField'), 1.35)
     present()
     ensureLoop()
   }
@@ -435,7 +481,7 @@ function createStage(initialState) {
       life: 0.78,
       color: 'amber'
     })
-    showBanner('SYNC CALIBRATED', 1.55)
+    showBanner(t('bannerCalibrated'), 1.55)
     present()
     ensureLoop()
   }
@@ -453,7 +499,7 @@ function createStage(initialState) {
       life: 1.15,
       color: 'crimson'
     })
-    showBanner('EMERGENCY // RED ALERT', 2.2)
+    showBanner(t('bannerAlert'), 2.2)
     present()
     ensureLoop()
   }
@@ -908,7 +954,7 @@ function createStage(initialState) {
       bg.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace'
       bg.fillStyle = ink.crimson
       bg.textAlign = 'center'
-      bg.fillText('▲ EMERGENCY // PATTERN BLUE // RED ALERT ▲', cx, Math.max(30, cy - r * 1.24))
+      bg.fillText(t('alertHeader'), cx, Math.max(30, cy - r * 1.24))
       bg.restore()
     }
 
@@ -1077,8 +1123,8 @@ function createStage(initialState) {
 
     // 2. Corner Console Switches (Left: CALIBRATE, Right: ALERT)
     if (lay.showSw) {
-      paintSwitch(lay.cal, 'CAL', ink.cyan, isCal, '●')
-      paintSwitch(lay.alt, 'ALT', ink.crimson, isAlert, '▲')
+      paintSwitch(lay.cal, t('switchCal'), ink.cyan, isCal, '●')
+      paintSwitch(lay.alt, t('switchAlt'), ink.crimson, isAlert, '▲')
     }
 
     // 3. Central Live Typing SYNC RATIO Meter + Animated Harmonic Waveform Bars
@@ -1098,7 +1144,7 @@ function createStage(initialState) {
     fg.stroke()
 
     // SYNC RATIO numeric readout
-    const ratioText = `SYNC RATIO ${syncRatio.toFixed(1)}%`
+    const ratioText = t('syncRatio', syncRatio)
     fg.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace'
     fg.fillStyle = accent
     fg.textAlign = 'center'
@@ -1318,6 +1364,9 @@ function createStage(initialState) {
     triggerRedAlert() {
       triggerRedAlert()
     },
+    repaint() {
+      renderStill()
+    },
     destroy() {
       destroyed = true
       stopLoop()
@@ -1340,7 +1389,7 @@ function createStage(initialState) {
 
 /* ── Lifecycle: mount only while MAGI Tactical HUD theme is active ───────── */
 
-function mountMagiHud(state) {
+function mountMagiHud(state, t) {
   const root = document.documentElement
   let stage = null
   let pending = 0
@@ -1350,7 +1399,7 @@ function mountMagiHud(state) {
     const active = isMagiHud(root.dataset.hermesTheme ?? '')
 
     if (active && !stage) {
-      stage = createStage(state)
+      stage = createStage(state, t)
     } else if (!active && stage) {
       stage.destroy()
       stage = null
@@ -1379,6 +1428,9 @@ function mountMagiHud(state) {
     },
     triggerRedAlert() {
       stage?.triggerRedAlert()
+    },
+    repaint() {
+      stage?.repaint()
     },
     stop() {
       observer.disconnect()
@@ -1463,10 +1515,10 @@ ${T} ${COMPOSER} {
 
 /* ── Theme Palettes (MAGI Lab Blueprint Light & NERV Command Dark) ───────── */
 
-const THEME = {
+const themeFor = t => ({
   name: NAME,
-  label: 'MAGI Tactical HUD',
-  description: 'Obsidian NERV Command and MAGI Lab Blueprint surfaces with an animated hexagonal sync grid, MAGI triad rings, live typing SYNC RATIO waveform console, and AT-Field shockwaves.',
+  label: t('themeName'),
+  description: t('themeDescription'),
   // Light: MAGI Lab Blueprint — crisp white-slate engineering terminal, cobalt & warning vermilion
   colors: {
     background: '#f4f7fa',
@@ -1568,7 +1620,7 @@ const THEME = {
     brightWhite: '#ffffff'
   },
   customCSS: CSS
-}
+})
 
 /* ── Plugin Export ───────────────────────────────────────────────────────── */
 
@@ -1580,66 +1632,85 @@ export default {
       animate: ctx.storage.get('animate', true) !== false,
       hud: ctx.storage.get('hud', true) !== false
     }
-    const world = mountMagiHud(state)
 
-    ctx.register({ id: NAME, area: THEMES_AREA, data: THEME })
+    // Ship en/zh bundles; the app's active locale picks the matching one.
+    ctx.i18n.register(LOCALES)
 
-    ctx.register({
-      id: 'animate',
-      area: PALETTE_AREA,
-      data: {
-        id: `${NAME}.animate`,
-        label: 'MAGI HUD: Toggle animation',
-        keywords: ['magi', 'nerv', 'hud', 'tactical', 'hex', 'animation', 'evangelion'],
-        detail: () => (state.animate ? 'On' : 'Off'),
-        detailVariant: 'state',
-        run: () => {
-          state.animate = !state.animate
-          ctx.storage.set('animate', state.animate)
-          world.setAnimate(state.animate)
-        }
-      }
+    const world = mountMagiHud(state, ctx.i18n.t)
+
+    // Theme + palette labels are registration-time strings, so they are
+    // re-registered when the app locale changes (same pattern as core Kanban).
+    let disposeLabels = () => {}
+    const registerLabels = () => {
+      const t = ctx.i18n.t
+      const disposers = [
+        ctx.register({ id: NAME, area: THEMES_AREA, data: themeFor(t) }),
+        ctx.register({
+          id: 'animate',
+          area: PALETTE_AREA,
+          data: {
+            id: `${NAME}.animate`,
+            label: t('paletteAnimation'),
+            keywords: ['magi', 'nerv', 'hud', 'tactical', 'hex', 'animation', 'evangelion'],
+            detail: () => (state.animate ? t('stateOn') : t('stateOff')),
+            detailVariant: 'state',
+            run: () => {
+              state.animate = !state.animate
+              ctx.storage.set('animate', state.animate)
+              world.setAnimate(state.animate)
+            }
+          }
+        }),
+        ctx.register({
+          id: 'hud',
+          area: PALETTE_AREA,
+          data: {
+            id: `${NAME}.hud`,
+            label: t('paletteHud'),
+            keywords: ['magi', 'nerv', 'hud', 'sync', 'ratio', 'console', 'composer'],
+            detail: () => (state.hud ? t('stateOn') : t('stateOff')),
+            detailVariant: 'state',
+            run: () => {
+              state.hud = !state.hud
+              ctx.storage.set('hud', state.hud)
+              world.setHud(state.hud)
+            }
+          }
+        }),
+        ctx.register({
+          id: 'atfield',
+          area: PALETTE_AREA,
+          data: {
+            id: `${NAME}.atfield`,
+            label: t('paletteAtField'),
+            keywords: ['magi', 'at-field', 'atfield', 'hex', 'shockwave', 'nerv', 'shield'],
+            run: () => world.triggerAtField()
+          }
+        }),
+        ctx.register({
+          id: 'alert',
+          area: PALETTE_AREA,
+          data: {
+            id: `${NAME}.alert`,
+            label: t('paletteAlert'),
+            keywords: ['magi', 'emergency', 'red alert', 'alert', 'hazard', 'nerv', 'crimson'],
+            run: () => world.triggerRedAlert()
+          }
+        })
+      ]
+      disposeLabels = () => disposers.forEach(d => d())
+    }
+
+    registerLabels()
+    ctx.i18n.onLocaleChange(() => {
+      disposeLabels()
+      registerLabels()
+      world.repaint()
     })
 
-    ctx.register({
-      id: 'hud',
-      area: PALETTE_AREA,
-      data: {
-        id: `${NAME}.hud`,
-        label: 'MAGI HUD: Toggle Tactical HUD',
-        keywords: ['magi', 'nerv', 'hud', 'sync', 'ratio', 'console', 'composer'],
-        detail: () => (state.hud ? 'On' : 'Off'),
-        detailVariant: 'state',
-        run: () => {
-          state.hud = !state.hud
-          ctx.storage.set('hud', state.hud)
-          world.setHud(state.hud)
-        }
-      }
+    ctx.onDispose(() => {
+      disposeLabels()
+      world.stop()
     })
-
-    ctx.register({
-      id: 'atfield',
-      area: PALETTE_AREA,
-      data: {
-        id: `${NAME}.atfield`,
-        label: 'MAGI HUD: Trigger AT-Field',
-        keywords: ['magi', 'at-field', 'atfield', 'hex', 'shockwave', 'nerv', 'shield'],
-        run: () => world.triggerAtField()
-      }
-    })
-
-    ctx.register({
-      id: 'alert',
-      area: PALETTE_AREA,
-      data: {
-        id: `${NAME}.alert`,
-        label: 'MAGI HUD: Emergency Red Alert',
-        keywords: ['magi', 'emergency', 'red alert', 'alert', 'hazard', 'nerv', 'crimson'],
-        run: () => world.triggerRedAlert()
-      }
-    })
-
-    ctx.onDispose(world.stop)
   }
 }

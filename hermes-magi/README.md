@@ -1,34 +1,34 @@
 <div align="center">
 
-  # MAGI Tactical HUD
+  # MAGI 战术 HUD
 
-  **Turn Hermes Desktop into a NERV tactical command console: an animated hexagonal sync grid and rotating MAGI triad topology rings behind your window, paired with a live typing `SYNC RATIO` telemetry bar and AT-Field shockwaves on your message box.**
+  **把 Hermes Desktop 变成 NERV 战术指挥台：窗口后是动态六边形同步网格与旋转的 MAGI 三贤拓扑环，消息框上是实时打字的 `同步率` 遥测条与 AT 力场冲击波。**
 
-  One animated tactical HUD theme for Hermes Desktop, with **NERV Command** (dark) and **MAGI Lab Blueprint** (light) modes.
-  Type to drive the harmonic `SYNC RATIO` waveform from `42.0%` to `99.9%`, hit **Enter** to radiate an expanding golden-orange hexagonal AT-Field shockwave, or flip the **CALIBRATE** and **ALERT** corner console switches.
+  Hermes Desktop 的战术 HUD 动画主题，含 **NERV 指挥（暗）** 与 **MAGI 实验室蓝图（亮）** 两种模式。
+  打字可驱动 `同步率` 波形从 `42.0%` 到 `99.9%`，按 **回车** 会放射金色六边形 AT 力场冲击波，也可以拨动角落的 **校准** / **警报** 开关。
 
-  <sub><a href="../README.md">← ALL HERMES THEMES</a> &nbsp;·&nbsp; FOR <a href="https://github.com/NousResearch/hermes-agent">HERMES DESKTOP</a> &nbsp;·&nbsp; VERSION 0.1.0</sub>
+  <sub><a href="../README.md">← 全部主题</a> &nbsp;·&nbsp; 适用于 <a href="https://github.com/NousResearch/hermes-agent">HERMES DESKTOP</a> &nbsp;·&nbsp; 版本 0.1.0 · 中文</sub>
 
 </div>
 
-![MAGI Tactical HUD banner showing the NERV cathedral backdrop, rotating MELCHIOR-1, BALTHASAR-2, and CASPER-3 triad topology rings, and live SYNC RATIO waveform console](assets/catalog-banner.png)
+![MAGI 战术 HUD：NERV 背景、旋转的 MELCHIOR-1 / BALTHASAR-2 / CASPER-3 三贤拓扑环与实时同步率波形控制台](assets/catalog-banner.png)
 
-## Try it in a minute
+## 一分钟上手
 
-Requires Hermes Desktop `0.22.2` or later (with the redesigned interface).
+需要 Hermes Desktop `0.22.2` 或更高版本（新版界面）。
 
-**1. Install.** Run in your terminal:
+**1. 安装。** 在终端运行：
 
 ```sh
 hermes plugins install NeoAiLabs/hermes-themes/hermes-magi
 ```
 
 <details>
-<summary>Or install from Hermes Desktop</summary>
+<summary>或从 Hermes Desktop 安装</summary>
 
 <br />
 
-Open **Hermes Market → Plugins → Install from Git** and enter:
+打开 **Hermes Market → Plugins → Install from Git**，输入：
 
 ```text
 NeoAiLabs/hermes-themes/hermes-magi
@@ -36,48 +36,52 @@ NeoAiLabs/hermes-themes/hermes-magi
 
 </details>
 
-**2. Turn it on.** Enable **MAGI Tactical HUD** in the **Plugins** list.
+**2. 启用。** 在 **Plugins** 列表里打开 **MAGI 战术 HUD**。
 
-**3. Pick the theme.** Type this in the message box and press Enter:
+**3. 切换主题。** 在消息框输入并回车：
 
 ```text
 /skin magi-hud
 ```
 
-## Dark and light modes
+## 暗色与亮色
 
-- **NERV Command (Dark Mode):** Deep obsidian-charcoal (`#0B0A0A` / `#141210`), tactical amber-orange (`#FF8C1A`), alert crimson (`#E63946`), hyper-cyan telemetry (`#38E8FF`), faint CRT scanlines, and translucent frosted HUD panels.
-- **MAGI Lab Blueprint (Light Mode):** Crisp white-slate engineering terminal (`#F4F7FA` / `#E7EEF5`), deep technical charcoal (`#1A2433`), cobalt blue (`#1B5299`), warning vermilion (`#D94826`), and clean drafting grid surfaces.
+- **NERV 指挥（暗色）：** 深黑曜炭色（`#0B0A0A` / `#141210`）、战术琥珀橙（`#FF8C1A`）、警报绯红（`#E63946`）、高亮青遥测色（`#38E8FF`），带 CRT 扫描线与半透明 HUD 面板。
+- **MAGI 实验室蓝图（亮色）：** 干净的灰白工程终端（`#F4F7FA` / `#E7EEF5`）、深技术炭灰（`#1A2433`）、钴蓝（`#1B5299`）、警告朱红（`#D94826`），以及干净的制图网格。
 
-## Tactical Console & Interactions
+## 战术控制台与交互
 
-- **MAGI Triad Backdrop:** Animated hexagonal synchronization grid and slowly rotating neural topology rings (`MELCHIOR-1`, `BALTHASAR-2`, `CASPER-3`) that run at full brilliance on the landing screen and smoothly dim behind active chats for crisp readability.
-- **Live `SYNC RATIO` Console:** Illuminated lock-on brackets hug the top of the composer (automatically tracking the status tray when open) with a compact `SYNC RATIO 42.0% → 99.9%` meter and animated waveform bars that climb with your typing speed and shift from amber → hyper-cyan → overdrive crimson.
-- **Enter = AT-Field Shockwave:** Pressing **Enter** radiates an expanding golden-orange hexagonal AT-Field shockwave across the viewport.
-- **CALIBRATE Switch (left corner):** Click to fire a harmonic cyan calibration sweep across the composer and MAGI topology rings.
-- **ALERT Switch (right corner):** Click to flip the entire room into a dramatic 4-second **Emergency Red-Alert** crimson wireframe pulse with scrolling diagonal hazard chevrons.
+- **MAGI 三贤背景：** 动态六边形同步网格与缓慢旋转的神经网络拓扑环（`MELCHIOR-1`、`BALTHASAR-2`、`CASPER-3`）；在首页全亮度显示，进入聊天后平滑变暗以保证可读性。
+- **实时 `同步率` 控制台：** 发光锁定括号贴住输入框顶部（打开状态托盘时自动跟随），带一个紧凑的 `同步率 42.0% → 99.9%` 仪表和随打字速度上升的波形柱，颜色从琥珀 → 高亮青 → 超载绯红。
+- **回车 = AT 力场冲击波：** 按 **回车** 会在整个视口放射一圈扩大的金色六边形 AT 力场冲击波。
+- **校准开关（左下角）：** 点击后一道青色谐波校准扫描掠过输入框与 MAGI 拓扑环。
+- **警报开关（右下角）：** 点击后整个界面进入 4 秒的 **紧急红色警报** 绯红线框脉冲，并滚动斜向危险警示条。
 
-## Command palette actions
+## 命令面板操作
 
-Press <kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>⌘</kbd> <kbd>K</kbd> on macOS):
+按 <kbd>Ctrl</kbd> <kbd>K</kbd>（macOS 是 <kbd>⌘</kbd> <kbd>K</kbd>）：
 
-- **MAGI HUD: Toggle animation** — freezes or resumes the animated scene (remembered).
-- **MAGI HUD: Toggle Tactical HUD** — keeps the backdrop while hiding the composer console HUD (remembered).
-- **MAGI HUD: Trigger AT-Field** — immediately radiates an expanding hexagonal AT-Field shockwave.
-- **MAGI HUD: Emergency Red Alert** — triggers the 4-second crimson wireframe Red Alert sequence.
+- **MAGI HUD：切换动画** — 暂停 / 恢复动态场景（会记住）。
+- **MAGI HUD：切换战术 HUD** — 保留背景但隐藏输入框上的控制台（会记住）。
+- **MAGI HUD：触发 AT 力场** — 立即放射一圈六边形 AT 力场冲击波。
+- **MAGI HUD：紧急红色警报** — 触发 4 秒绯红线框红色警报序列。
 
-## Performance & privacy
+## 性能与隐私
 
-- **Zero network requests & zero external dependencies:** Embedded NERV backdrop artwork (compact WebP data URIs) paired with procedural Canvas 2D tactical telemetry inside a single self-contained ESM plugin ([`desktop/plugin.js`](desktop/plugin.js)).
-- **Lightweight:** 30 fps back canvas with cached static gradients/scanlines, 60 fps front HUD, automatic pause on `prefers-reduced-motion: reduce`, `document.hidden`, and idle lull (`60s` focused / `6s` unfocused), and full `ctx.onDispose` cleanup.
+- **零网络请求、零外部依赖：** 嵌入的 NERV 背景图（紧凑 WebP data URI）与纯程序化 Canvas 2D 遥测，全部放在一个自包含 ESM 插件（[`desktop/plugin.js`](desktop/plugin.js)）里。
+- **轻量：** 背景画布 30 fps（静态渐变/扫描线缓存），前景 HUD 60 fps；在 `prefers-reduced-motion: reduce`、`document.hidden` 和空闲休眠（聚焦 60 秒 / 失焦 6 秒）时自动暂停，并通过 `ctx.onDispose` 完整清理。
 
-## Update or remove
+## 更新或移除
 
 ```sh
 hermes plugins update magi-hud
 hermes plugins remove magi-hud
 ```
 
-## License
+## 中文化说明
 
-[MIT](LICENSE).
+本分支把插件自身画的界面文案翻成中文（同步率、校准、警报、命令面板项等）；`MELCHIOR-1` / `BALTHASAR-2` / `CASPER-3` 等代号与 `/skin magi-hud` 命令保持不变。上游更新可能覆盖本补丁。
+
+## 许可
+
+[MIT](LICENSE)。
