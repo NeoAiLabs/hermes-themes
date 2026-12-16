@@ -7,7 +7,7 @@
   Every theme supports **Dark & Light modes**, reacts smoothly to typing and clicks, stays lightweight and readable during active chats, and runs **100% offline** with zero network requests.
 
   [![Hermes Desktop](https://img.shields.io/badge/Hermes%20Desktop-%3E%3D0.22.2-1F6FEB?style=flat-square)](https://github.com/NousResearch/hermes-agent)
-  [![Themes](https://img.shields.io/badge/Themes-11-0E8A6D?style=flat-square)](#theme-catalog)
+  [![Themes](https://img.shields.io/badge/Themes-18-0E8A6D?style=flat-square)](#theme-catalog)
   [![Offline](https://img.shields.io/badge/Network%20Requests-Zero-6E40C9?style=flat-square)](#built-for-speed--readability)
   [![License: MIT](https://img.shields.io/badge/License-MIT-D97706?style=flat-square)](LICENSE)
 
@@ -24,15 +24,22 @@
 | Theme | Modes (Dark / Light) | Skin Command | What it brings |
 | --- | --- | --- | --- |
 | [**Bioluminescent Abyss**](#bioluminescent-abyss) | Midnight Trench / Sunlit Reef Shallows | `/skin biolum-abyss` | Volumetric underwater light shafts, pulsing jellyfish, gliding whale, and cursor-reactive plankton boids. |
+| [**Galaxy Far Away**](#galaxy-far-away) | Cantina Night / Twin Suns | `/skin galaxy-far-away` | Painted desert spaceport under twin moons and twin suns, with a clickable dome droid, an ignitable energy blade that charges as you type, and Enter ignition shimmers. |
+| [**Gotham**](#gotham) | Gotham Rain / Metropolis Morning | `/skin gotham` | Rain-streaked gothic skyline with a sweeping searchlight and abstract winged silhouette, typing-driven rain, Enter signal flare, and a gargoyle plus grapple device guarding the composer. |
 | [**Grand Line**](#grand-line) | Moonlit Grand Line / East Blue Day | `/skin grandline` | The Going Merry sailing behind your chat while pixel Luffy patrols your message box — poke him or toss meat. |
 | [**Hyperspace Cockpit**](#hyperspace-cockpit) | Deep Space Bridge / Orbital Flight Deck | `/skin hyperspace-warp` | Typing-driven 3D warp starfield, Enter hyperspace jump, and a starfighter zapping asteroids above the composer. |
+| [**Indy Adventure**](#indy-adventure) | Temple Depths / Map Room | `/skin indy-adventure` | Torchlit temple dust shafts and a glowing golden idol in the dark; a parchment expedition map whose red travel line inks itself as you type in the light — plus a fedora whip-crack and a boulder trap on the composer. |
 | [**Kame House**](#kame-house) | Starlit Island Night / Tropical Day | `/skin kame-house` | Kid Goku cruising on Nimbus (click to loop or toss food), thinking-charged Kamehameha beam, 7 Dragon Balls + Radar, and Shenron summon. |
 | [**MAGI Tactical HUD**](#magi-tactical-hud) | NERV Command / MAGI Lab Blueprint | `/skin magi-hud` | Rotating MELCHIOR/BALTHASAR/CASPER topology rings, live typing `SYNC RATIO` bars, and Enter AT-Field shockwaves. |
+| [**Marvel Heroes**](#marvel-heroes) | Stark HUD / Daily Bugle Day | `/skin marvel-heroes` | Rotating arc-reactor HUD rings over a glittering night city (newsprint sunburst skyline by day), typing-charged repulsor glow, a throw-and-return shield, and a web-shooter splat on the composer. |
+| [**Middle-earth**](#middle-earth) | Mordor Watch / Shire Morning | `/skin middle-earth` | A fiery Eye sweeping ash-dark plains by night, a round-door hill home by day, ember typing, a ring-inscription Enter shimmer, a flaring wizard staff and a self-drawing map route. |
 | [**Nous Teknium**](#nous-teknium) | Obsidian Verdant / Nous Research Blueprint | `/skin nous-teknium` | Rotating Nous Research seal over a neural loss horizon while Teknium guards the composer with optic laser zaps. |
 | [**Serial Experiments Lain**](#serial-experiments-lain) | Layer 01: Night Wired / Layer 02: Overcast Morning | `/skin lain-wired` | Lain's 90s cel-anime bedroom with Bear Pyjama Lain, a draggable Teddy Bear she hugs, live Copland OS NAVI, pulsing cables, cryptic CRTs, and a hidden Protocol 7 Wired mode. |
 | [**Site of Grace**](#site-of-grace) | Twilight Sanctuary / Erdtree Dawn | `/skin site-of-grace` | Swirling golden Site of Grace before gothic ruins, curving typing guidance wisps, and a golden Enter rune shimmer. |
 | [**Sumi-e Koi**](#sumi-e-koi) | Midnight Sumi Pond / Washi Ink Wash | `/skin sumie-koi` | Misty ink-wash mountains, articulated koi fish with watercolor ripples, floating lotus petals, and a hanko seal. |
 | [**Tokyo Rain**](#tokyo-rain) | Shibuya Rainy Night / Golden Hour Balcony | `/skin tokyo-rain` | Rain-streaked glass over Shibuya neon bokeh with a sleeping calico cat, steaming ramen bowl, and neon cassette deck. |
+| [**Walking Dead**](#walking-dead) | Overgrown Highway / Georgia Pines | `/skin walking-dead` | Dusk highway fog and ash, distant silhouettes and crows, a crossbow bolt thunk and a guttering lantern on the composer. |
+| [**Westeros**](#westeros) | Winterfell Night / King's Landing Gold | `/skin westeros` | Torchlit castle in falling snow (or a golden red-tile harbour) with a scroll-carrying raven, a pacing direwolf, typing-stirred snowflakes, an Enter torch-flare gust and the occasional dragon shadow. |
 | [**Windows XP**](#windows-xp) | Royale Noir / Luna Blue (+ Olive & Silver) | `/skin windows-xp` | Classic Bliss hills, glossy XP titlebar & Start taskbar with live clock, and interactive Clippy with eye tracking and tips. |
 
 ---
@@ -58,12 +65,14 @@ Requires **Hermes Desktop `0.22.2` or later**. Each folder in this repository is
 > **Tip:** If the CLI asks whether to enable the agent-side plugin, either choice is fine — these are Desktop-only themes with no agent tools, hooks, or middleware.
 
 <details>
-<summary><strong>Want to install all 11 themes at once?</strong></summary>
+<summary><strong>Want to install all 18 themes at once?</strong></summary>
 
 <br />
 
 ```sh
-for theme in hermes-abyss hermes-luffy hermes-hyperspace hermes-kame-house hermes-magi hermes-tek hermes-lain hermes-grace hermes-sumie-koi hermes-tokyo-rain hermes-xp; do
+for theme in hermes-abyss hermes-galaxy hermes-gotham hermes-luffy hermes-hyperspace hermes-indy hermes-kame-house \
+  hermes-magi hermes-marvel hermes-middle-earth hermes-tek hermes-lain hermes-grace hermes-sumie-koi hermes-tokyo-rain \
+  hermes-walking-dead hermes-westeros hermes-xp; do
   hermes plugins install "NeoAiLabs/hermes-themes/$theme"
 done
 ```
@@ -90,6 +99,42 @@ hermes plugins install NeoAiLabs/hermes-themes/hermes-abyss
 ```
 ```text
 /skin biolum-abyss
+```
+
+---
+
+### Galaxy Far Away
+
+> Rest your chat in a painted desert spaceport: domed adobe streets glowing amber and teal under twin moons and a starfield by night, twin suns rising over dawn dunes and moisture vaporators by day. Typing raises dust motes and sparks and charges the energy blade, **Enter** sweeps an ignition shimmer across the composer, the little **Dome Droid** flashes its lights when clicked, and the **Blade Hilt** ignites on tap — with an occasional ship silhouette crossing the dusk sky.
+
+[![Galaxy Far Away preview](hermes-galaxy/assets/catalog-banner.png)](hermes-galaxy/README.md)
+
+- **Modes:** Cantina Night (Dark) · Twin Suns (Light)
+- **Full details:** [`hermes-galaxy/README.md`](hermes-galaxy/README.md)
+
+```sh
+hermes plugins install NeoAiLabs/hermes-themes/hermes-galaxy
+```
+```text
+/skin galaxy-far-away
+```
+
+---
+
+### Gotham
+
+> A rain-streaked gothic skyline behind your chat: a searchlight cone sweeps storm clouds carrying an abstract winged silhouette over wet neon reflections, steady rain intensifies as you type, and **Enter** lights the signal in a flare along the composer's edge. A stone **gargoyle** perches on the message box (click it and its eyes glow amber) beside a **grapple device** that fires a hook line into the sky; light mode trades the storm for art-deco towers, a golden sunburst, and a distant caped silhouette crossing the morning.
+
+[![Gotham preview](hermes-gotham/assets/catalog-banner.png)](hermes-gotham/README.md)
+
+- **Modes:** Gotham Rain (Dark) · Metropolis Morning (Light)
+- **Full details:** [`hermes-gotham/README.md`](hermes-gotham/README.md)
+
+```sh
+hermes plugins install NeoAiLabs/hermes-themes/hermes-gotham
+```
+```text
+/skin gotham
 ```
 
 ---
@@ -143,6 +188,24 @@ hermes plugins install NeoAiLabs/hermes-themes/hermes-hyperspace
 
 ---
 
+### Indy Adventure
+
+> A torchlit ancient temple in the dark — dust shafts, hanging vines and a golden idol glowing on its pedestal — and a parchment expedition map in the light, where the red travel line draws itself toward the X as you type. Typing stirs the temple dust, **Enter** flares the torches with a distant rumble, the **fedora** snaps a whip-crack across the screen, and the **golden idol** releases the boulder.
+
+[![Indy Adventure preview](hermes-indy/assets/catalog-banner.png)](hermes-indy/README.md)
+
+- **Modes:** Temple Depths (Dark) · Map Room (Light)
+- **Full details:** [`hermes-indy/README.md`](hermes-indy/README.md)
+
+```sh
+hermes plugins install NeoAiLabs/hermes-themes/hermes-indy
+```
+```text
+/skin indy-adventure
+```
+
+---
+
 ### Kame House
 
 > Bring Master Roshi's tropical island to Hermes Desktop in crisp 2K Day & Night art. **Kid Goku** cruises across the sky on the Flying Nimbus (click him for a loop-de-loop, or click empty sky to toss spinning anime meat & onigiri for him to zoom after and eat), hovers above your message box to charge and fire a full-sky **Kamehameha** whenever Hermes thinks, and joins you in hunting **7 collectible Dragon Balls** tracked live on **Bulma's Dragon Radar** to trigger a full-screen **Shenron** summoning storm — plus 4 switchable Dragon Ball accent palettes.
@@ -175,6 +238,42 @@ hermes plugins install NeoAiLabs/hermes-themes/hermes-magi
 ```
 ```text
 /skin magi-hud
+```
+
+---
+
+### Marvel Heroes
+
+> A superhero city behind your chat: Stark HUD dark mode glows with slowly rotating cyan arc-reactor rings, abstract HUD tick marks and readouts, and twinkling city lights below a navy-black lab; Daily Bugle Day light mode swaps in a newsprint-halftone sky, warm skyline, turning sunburst, and a tiny swinging rooftop silhouette. Typing charges a repulsor glow on the message box, **Enter** fires a pulse ring, the round **shield** throws across the window and returns when clicked, and the **web-shooter** splats web strands over the composer corner.
+
+[![Marvel Heroes preview](hermes-marvel/assets/catalog-banner.png)](hermes-marvel/README.md)
+
+- **Modes:** Stark HUD (Dark) · Daily Bugle Day (Light)
+- **Full details:** [`hermes-marvel/README.md`](hermes-marvel/README.md)
+
+```sh
+hermes plugins install NeoAiLabs/hermes-themes/hermes-marvel
+```
+```text
+/skin marvel-heroes
+```
+
+---
+
+### Middle-earth
+
+> One window, two worlds: in **Mordor Watch** a great fiery Eye-like searchlight sweeps slowly from a dark tower over ash plains and a glowing volcano, embers rising and ash drifting down; in **Shire Morning** smoke rings drift over green rolling hills and a round-door hobbit hole. Typing stirs embers and fireflies toward the composer, **Enter** kindles a glowing ring-inscription shimmer, the wizard staff flares white, the map scroll draws its red route across the window, and **Kindle the beacon** sets the whole scene surging.
+
+[![Middle-earth preview](hermes-middle-earth/assets/catalog-banner.png)](hermes-middle-earth/README.md)
+
+- **Modes:** Mordor Watch (Dark) · Shire Morning (Light)
+- **Full details:** [`hermes-middle-earth/README.md`](hermes-middle-earth/README.md)
+
+```sh
+hermes plugins install NeoAiLabs/hermes-themes/hermes-middle-earth
+```
+```text
+/skin middle-earth
 ```
 
 ---
@@ -265,6 +364,42 @@ hermes plugins install NeoAiLabs/hermes-themes/hermes-tokyo-rain
 ```
 ```text
 /skin tokyo-rain
+```
+
+---
+
+### Walking Dead
+
+> Quiet roads and a lantern against the dusk. **Overgrown Highway** drifts fog and ash over abandoned vine-draped cars while crows cross and distant silhouettes shamble far behind; **Georgia Pines** opens into hazy morning woods with dust motes in light shafts. Typing stirs ash toward the composer, **Enter** looses a lantern-flare gust that clears the fog, the **crossbow** thunks a bolt into the composer edge, and the **lantern** gutters and brightens.
+
+[![Walking Dead preview](hermes-walking-dead/assets/catalog-banner.png)](hermes-walking-dead/README.md)
+
+- **Modes:** Overgrown Highway (Dark) · Georgia Pines (Light)
+- **Full details:** [`hermes-walking-dead/README.md`](hermes-walking-dead/README.md)
+
+```sh
+hermes plugins install NeoAiLabs/hermes-themes/hermes-walking-dead
+```
+```text
+/skin walking-dead
+```
+
+---
+
+### Westeros
+
+> Snow falls over a torchlit grey-stone castle above a pine forest in **Winterfell Night**, or sail south into **King's Landing Gold** — harbour light, red-tile roofs and ravens circling a pale gold sky. Typing stirs snowflakes toward the composer, **Enter** sends a torch-flare gust across its top edge, the perched **raven** takes flight carrying a sealed scroll when clicked, the **direwolf** paces the ledge and breathes mist, and now and then a dragon shadow crosses the sky.
+
+[![Westeros preview](hermes-westeros/assets/catalog-banner.png)](hermes-westeros/README.md)
+
+- **Modes:** Winterfell Night (Dark) · King's Landing Gold (Light)
+- **Full details:** [`hermes-westeros/README.md`](hermes-westeros/README.md)
+
+```sh
+hermes plugins install NeoAiLabs/hermes-themes/hermes-westeros
+```
+```text
+/skin westeros
 ```
 
 ---

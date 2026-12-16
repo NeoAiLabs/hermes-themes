@@ -1,0 +1,11 @@
+name: gotham
+version: "0.1.0"
+description: "A gothic-noir Gotham theme for Hermes Desktop: Gotham Rain by dark — a rain-streaked gothic skyline where a searchlight cone sweeps storm clouds carrying an abstract winged silhouette over wet neon reflections — and Metropolis Morning by light, with art-deco towers, a golden sunburst and a distant caped silhouette. Typing intensifies the rain, Enter lights the signal, and a stone gargoyle and grapple device guard the composer. Unofficial clean-room community theme."
+author: JPeetz
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

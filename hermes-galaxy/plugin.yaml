@@ -1,0 +1,11 @@
+name: galaxy-far-away
+version: "0.1.0"
+description: "An animated desert-spaceport theme for Hermes Desktop: Cantina Night (dark) brings domed adobe buildings with warm neon window glow, twin moons, a twinkling starfield and an occasional ship silhouette crossing the dusk; Twin Suns (light) brings dawn dunes, two low suns, moisture-vaporator silhouettes and heat shimmer. Typing raises dust motes and sparks and charges the energy blade, Enter sweeps an ignition shimmer across the composer, a small original dome droid flashes its lights when clicked, and the blade hilt ignites on click. Unofficial clean-room community theme."
+author: JPeetz
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

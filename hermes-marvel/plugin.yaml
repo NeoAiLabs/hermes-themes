@@ -1,0 +1,11 @@
+name: marvel-heroes
+version: "0.1.0"
+description: "An animated Marvel Heroes theme for Hermes Desktop: Stark HUD dark mode with glowing cyan arc-reactor rings rotating over a navy-black lab and glittering city lights, and Daily Bugle Day light mode with a newsprint halftone sky, warm skyline, sunburst and a distant swinging silhouette, plus a throw-and-return shield, a web-shooter splat, and a typing-charged repulsor glow that fires a pulse ring on Enter. Unofficial clean-room community theme."
+author: JPeetz
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

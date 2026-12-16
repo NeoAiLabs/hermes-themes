@@ -1,0 +1,11 @@
+name: walking-dead
+version: "0.1.0"
+description: "An atmospheric Walking Dead-inspired theme for Hermes Desktop: Overgrown Highway (dark) — a dusk highway of abandoned vine-draped cars with drifting fog and ash, crows crossing, and distant shambling silhouettes far behind — and Georgia Pines (light), hazy morning pine woods with dust motes in light shafts, a distant fence line and an abandoned pickup. Typing stirs ash toward the composer, Enter looses a lantern-flare gust that clears the fog, the crossbow looses a bolt that thunks into the composer edge, and the lantern gutters and brightens. Unofficial clean-room community theme."
+author: JPeetz
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

@@ -1,0 +1,11 @@
+name: westeros
+version: "0.1.0"
+description: "A northern-castle and southern-harbour theme for Hermes Desktop: Winterfell Night (dark) brings a torchlit grey-stone castle silhouette, pine forest and falling snow with warm torch accents, while King's Landing Gold (light) opens onto harbour light, red-tile roofs and ravens circling a pale gold sky; typing stirs snowflakes toward the composer, Enter sends a torch-flare gust, a raven carries a scroll across the screen, a direwolf paces the ledge, and a dragon shadow occasionally crosses the sky. Unofficial clean-room community theme."
+author: JPeetz
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

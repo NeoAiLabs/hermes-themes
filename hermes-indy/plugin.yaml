@@ -1,0 +1,11 @@
+name: indy-adventure
+version: "0.1.0"
+description: "A torchlit ancient temple in the dark (Temple Depths: dust shafts, vines, a glowing golden idol, typing that stirs the dust and an Enter-key rumble) and a parchment expedition map in the light (Map Room: abstract coastlines, a compass rose and a red travel line that inks itself as you type), with a clickable fedora whip-crack and golden idol boulder trap on the composer. Unofficial clean-room community theme."
+author: JPeetz
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

@@ -1,0 +1,8 @@
+# Allowlist: only what users need is published. Everything else stays local.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/plugin.yaml
+!/desktop/
+!/assets/

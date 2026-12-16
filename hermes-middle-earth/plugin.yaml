@@ -1,0 +1,11 @@
+name: middle-earth
+version: "0.1.0"
+description: "An animated Middle-earth theme for Hermes Desktop: Mordor Watch (dark) with an ash-dark sky, distant volcano glow, a great fiery Eye-like searchlight sweeping from a dark tower, and drifting embers and ash; Shire Morning (light) with green rolling hills, a round-door hobbit hole and drifting smoke rings. Typing stirs embers and fireflies toward the composer, Enter kindles a glowing ring-inscription shimmer, a wizard staff flares white, and a map scroll draws its red route across the window. Unofficial clean-room community theme."
+author: JPeetz
+manifest_version: 1
+kind: standalone
+requires_hermes: ">=0.22.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []
